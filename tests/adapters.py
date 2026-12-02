@@ -9,6 +9,7 @@ import torch
 from jaxtyping import Bool, Float, Int
 from torch import Tensor
 
+import cs336_basics.module
 
 def run_linear(
     d_in: int,
@@ -28,9 +29,10 @@ def run_linear(
     Returns:
         Float[Tensor, "... d_out"]: The transformed output of your linear module.
     """
+    linear_module = cs336_basics.module.Linear(d_in,d_out)
+    linear_module.load_state_dict({"param": weights.T})
 
-    raise NotImplementedError
-
+    return linear_module(in_features)
 
 def run_embedding(
     vocab_size: int,
@@ -50,8 +52,10 @@ def run_embedding(
     Returns:
         Float[Tensor, "... d_model"]: Batch of embeddings returned by your Embedding layer.
     """
+    embedding_module = cs336_basics.module.Embedding(vocab_size,d_model)
+    embedding_module.load_state_dict({"param": weights})
 
-    raise NotImplementedError
+    return embedding_module(token_ids)
 
 
 def run_swiglu(
@@ -452,7 +456,9 @@ def run_cross_entropy(
     raise NotImplementedError
 
 
-def run_gradient_clipping(parameters: Iterable[torch.nn.Parameter], max_l2_norm: float) -> None:
+def run_gradient_clipping(
+    parameters: Iterable[torch.nn.Parameter], max_l2_norm: float
+) -> None:
     """Given a set of parameters, clip their combined gradients to have l2 norm at most max_l2_norm.
 
     Args:
@@ -562,6 +568,9 @@ def get_tokenizer(
     raise NotImplementedError
 
 
+import cs336_basics.BPE_tokenizer
+
+
 def run_train_bpe(
     input_path: str | os.PathLike,
     vocab_size: int,
@@ -589,4 +598,7 @@ def run_train_bpe(
                 representing that <token1> was merged with <token2>.
                 Merges are ordered by order of creation.
     """
+
+    # return cs336_basics.BPE_tokenizer.BPETokenizer.train(input_path, vocab_size, special_tokens)
+
     raise NotImplementedError
